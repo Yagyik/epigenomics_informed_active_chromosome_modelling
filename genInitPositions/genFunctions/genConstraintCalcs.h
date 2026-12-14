@@ -325,7 +325,7 @@ void calcDeviations(struct PARAINPUT *p, struct SYSTEM *box,int step)
     double compdist;
     int ii,jj;
     double maxcompdist=0.0;
-    double normconstraint,normexpected=0.0;
+    double normconstraint=0.0,normexpected=0.0;
     int maxdeviant=0,maxi=0,maxj=0;
     int constrcount=0;
     int compdistbin=0;
