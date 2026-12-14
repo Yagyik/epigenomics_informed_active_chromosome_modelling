@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chromosome-analysis"
+version = "0.1.0"
+description = "Reusable analysis routines for the epigenomics-informed chromosome model"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.23",
+    "pandas>=1.5",
+    "PyYAML>=6",
+    "scipy>=1.9",
+    "tomli>=2; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+plotting = [
+    "matplotlib>=3.7",
+    "plotly>=5",
+    "seaborn>=0.12",
+    "upsetplot>=0.9",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

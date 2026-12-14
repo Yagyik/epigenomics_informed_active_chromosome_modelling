@@ -1,0 +1,14 @@
+{
+  "core_config": "from_contacts.json",
+  "las": {"factors": {"moderate": 100, "strong": 1000000}},
+  "paths": {
+    "project_root": "../..",
+    "hic_pairwise_las_dir": "{las_output_root}/moderate/las_regions",
+    "processed_data_dir": "{data_root}/processed/moderate",
+    "interaction_plots_dir": "{data_root}/derived/moderate/interactions"
+  },
+  "files": {
+    "chrom_props": "{data_root}/processed/baseline/ChromPartitionProps.dat",
+    "init_positions_chrom_props_input": "{data_root}/processed/baseline/ChromPartitionProps.dat"
+  }
+}

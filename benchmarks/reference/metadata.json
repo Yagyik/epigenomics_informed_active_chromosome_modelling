@@ -1,0 +1,70 @@
+{
+  "parameters": {
+    "geometry": "ellipsoidal",
+    "interaction_scale": 0.75,
+    "active_stress": 0.001,
+    "initial_configuration": 1,
+    "mass_scale": 4,
+    "passive_steps": 20000,
+    "production_steps": 3000,
+    "thermo_interval": 50,
+    "packaged_snapshot_steps": [
+      0,
+      1000,
+      2000
+    ],
+    "activities": [
+      0.04,
+      0.5,
+      1.0
+    ],
+    "md_seeds": [
+      1014,
+      1060,
+      1110
+    ],
+    "compiler_flags": [
+      "-O3"
+    ]
+  },
+  "reference_environment": {
+    "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "gsl": "2.7.1",
+    "python": "3.12.3",
+    "cpu_architecture": "x86_64"
+  },
+  "inputs": {
+    "features": "sequence_data/features_matrix_all_loci_norm.csv.gz",
+    "partition": "Feature vectors are assigned by chromosome and genomic bin. EC mass is assigned to active surface patches, HC to cores and LMN to lamina-associated domains.",
+    "interactions": "RNA-seq and LAS regions define the IAD. The normalised IAD defines patch interactions.",
+    "hic_and_ipd": "Reference gross Hi-C and its chromosome-length-derived IPD.",
+    "confinement_mesh": "Precomputed geometry-matched confinement meshes."
+  },
+  "initial_position_generation": {
+    "sets_per_geometry": 8,
+    "MCiter": 1000,
+    "temperature": {
+      "ell": 0.0001,
+      "sph": 0.2
+    },
+    "confinement_semiaxes": {
+      "ell": [
+        9,
+        6,
+        2.5
+      ],
+      "sph": [
+        5.5,
+        5.5,
+        5.5
+      ]
+    },
+    "eps": 10,
+    "seed": "int(1000 * set_id + 100 * (temperature + 1) + eps)",
+    "ec_surface_fraction": 1.0,
+    "lamin_surface_fraction": 1.0,
+    "compiler_flags": [
+      "-O3"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "core_config": "../pipeline_config.json",
+  "paths": {"project_root": "../.."},
+  "las": {
+    "base_seed": 20261013,
+    "restarts": 100,
+    "workers": 2,
+    "factors": {"baseline": 1}
+  }
+}

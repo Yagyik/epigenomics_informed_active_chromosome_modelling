@@ -1,0 +1,16 @@
+{
+  "core_config": "from_data.json",
+  "paths": {
+    "project_root": "../..",
+    "initial_conditions_dir": "{data_root}/variants/partition/starts",
+    "surface_meshes_dir": "{data_root}/variants/partition/surfaces"
+  },
+  "stage_params_files": {
+    "init_positions_ell": "pipeline/params/init_positions_ell.json",
+    "init_positions_sph": "pipeline/params/init_positions_sph.json"
+  },
+  "stages": {
+    "init_positions_ell": {"params": {"ec_surface_fraction": 0.5, "lamin_surface_fraction": 0.5}},
+    "init_positions_sph": {"params": {"ec_surface_fraction": 0.5, "lamin_surface_fraction": 0.5}}
+  }
+}

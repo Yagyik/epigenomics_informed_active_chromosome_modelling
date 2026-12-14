@@ -1,0 +1,4 @@
+roots:
+  trajectories: "${CHROMOSOME_DATA_ROOT}/trajectories/dedifferentiation"
+  starts: "${CHROMOSOME_REPO_ROOT}/benchmarks/reference/inputs/ell"
+  derived: "${CHROMOSOME_DATA_ROOT}/derived"

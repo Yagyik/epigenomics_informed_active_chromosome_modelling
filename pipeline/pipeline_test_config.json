@@ -1,0 +1,31 @@
+{
+  "core_config": "core_config.json",
+  "paths": {
+    "project_root": "..",
+    "data_root": "${CHROMOSOME_DATA_ROOT}",
+    "processed_data_dir": "{data_root}/processed/baseline",
+    "dediff_runs_dir": "{data_root}/trajectories/dedifferentiation",
+    "build_dir": "{data_root}/build"
+  },
+  "files": {
+    "expected_mat": "{processed_data_dir}/ConstraintsVector.dat"
+  },
+  "stage_params_files": {
+    "dediff_simulation_test": "pipeline/params/dediff_simulation_test.json"
+  },
+  "stages": {
+    "dediff_simulation_test": {
+      "script": "run_test.py",
+      "required_inputs": [
+        "dediffSimulation/Set_{set}_in{inSuffix}_{pref}_Tp{Tp}/prepSurf_perturb/Conf-finalfixedSurfFile_ea*_eb*_ec*_5.dat",
+        "dediffSimulation/Set_{set}_in{inSuffix}_{pref}_Tp{Tp}/prepSurf_perturb/Conf-SurfCyc_ea*_eb*_ec*_5.dat",
+        "dediffSimulation/{inSuffix}_{pref}_Tp{Tp}_starts/testWhole_46c-SimStart_{inSuffix}_{set}.dat",
+        "dediffSimulation/{inSuffix}_{pref}_Tp{Tp}_starts/testWhole_46c-IntMat_{inSuffix}_{set}.dat",
+        "processed_HiC_epigenomic_data/ConstraintsVector.dat"
+      ],
+      "required_outputs": [
+        "dediffSimulation/Set_{set}_in{inSuffix}_{pref}_Tp{Tp}/{run_dir}/Conf*.dat"
+      ]
+    }
+  }
+}

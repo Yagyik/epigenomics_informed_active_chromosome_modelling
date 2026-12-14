@@ -1,0 +1,21 @@
+core_config: "${CHROMOSOME_REPO_ROOT}/pipeline/pipeline_config.json"
+paths:
+  project_root: "${CHROMOSOME_REPO_ROOT}"
+  surface_meshes_dir: benchmarks/reference/inputs/ell
+files:
+  expected_mat: processed_HiC_epigenomic_data/ConstraintsVector.dat
+
+stages:
+  dediff_simulation_test:
+    params:
+      compiler_flags: [-O3]
+      simlength: 800
+      passive_init_steps: 200
+      thermo: 50
+      dump: 100
+      workers: 2
+      sweep:
+        set_ids: [1, 2]
+        actscale: [0.04, 1.0]
+        sigactdel: [0.001]
+        epsij_mult: [0.75]

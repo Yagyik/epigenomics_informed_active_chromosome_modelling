@@ -1,0 +1,8 @@
+{
+  "core_config": "from_data.json",
+  "paths": {"hic_pairwise_filt_dir": "HiC_LAS_data/filtered"},
+  "files": {
+    "features_matrix_norm": "sequence_data/features_matrix_all_loci_norm.csv.gz",
+    "chromosome_sizes": "benchmarks/reference/matrices/chromosome_sizes.sizes"
+  }
+}

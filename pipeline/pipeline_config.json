@@ -1,0 +1,115 @@
+{
+  "core_config": "core_config.json",
+  "paths": {
+    "project_root": "..",
+    "data_root": "${CHROMOSOME_DATA_ROOT}",
+    "sequence_data_dir": "{data_root}/reference/sequence_data",
+    "hic_las_data_dir": "{data_root}/reference/HiC_LAS_data",
+    "hic_raw_dir": "{hic_las_data_dir}/raw",
+    "las_output_root": "{data_root}/las",
+    "chromwise_unorm_dir": "{sequence_data_dir}/epigenome_chromwise_unorm_data",
+    "hic_pairwise_las_dir": "{las_output_root}/baseline/las_regions",
+    "hic_pairwise_filt_dir": "{hic_las_data_dir}/filtered",
+    "processed_data_dir": "{data_root}/processed/baseline",
+    "chrom_props_plots_dir": "{data_root}/derived/chromosome_properties",
+    "interaction_plots_dir": "{data_root}/derived/interactions",
+    "initial_conditions_dir": "{data_root}/initial_conditions",
+    "surface_meshes_dir": "{data_root}/surface_meshes",
+    "dediff_runs_dir": "{data_root}/trajectories/dedifferentiation",
+    "anneal_runs_dir": "{data_root}/trajectories/reprogramming",
+    "build_dir": "{data_root}/build",
+    "manifests_dir": "{data_root}/manifests",
+    "stage_cache_dir": "{data_root}/stage_cache"
+  },
+  "files": {
+    "features_matrix_norm": "{sequence_data_dir}/features_matrix_all_loci_norm.csv",
+    "feature_tracks": "{sequence_data_dir}/feature_tracks.csv",
+    "repeatmasker": "{hic_las_data_dir}/rmsk.txt.gz",
+    "centromeres": "{hic_las_data_dir}/chrom_hg19.centromeres",
+    "chromosome_sizes": "{sequence_data_dir}/chromosome_sizes.sizes",
+    "chromosome_geometry": "benchmarks/reference/matrices/chromosome_geometry.csv",
+    "hic_experiment_matrix": "{processed_data_dir}/HiC_expt_mat.dat",
+    "chrom_props": "{processed_data_dir}/ChromPartitionProps.dat",
+    "ipd_hic_basic": "{processed_data_dir}/IPD.dat",
+    "iad_rnaseq_hicmask": "{processed_data_dir}/IAD.dat",
+    "init_positions_chrom_props_input": "{processed_data_dir}/ChromPartitionProps.dat",
+    "init_positions_iad_input": "{processed_data_dir}/IAD.dat",
+    "init_positions_ipd_input": "{processed_data_dir}/IPD.dat",
+    "expected_mat": "{processed_data_dir}/ConstraintsVector.dat"
+  },
+  "stage_params_files": {
+    "init_positions_ell": "pipeline/params/init_positions_ell.json",
+    "init_positions_sph": "pipeline/params/init_positions_sph.json",
+    "prep_surf_meshes": "pipeline/params/prep_surf_meshes_ell.json",
+    "prep_surf_meshes_ell": "pipeline/params/prep_surf_meshes_ell.json",
+    "prep_surf_meshes_sph": "pipeline/params/prep_surf_meshes_sph.json",
+    "dediff_simulation_test": "pipeline/params/dediff_simulation_test.json"
+  },
+  "stages": {
+    "filter_hic": {
+      "script": "pipeline/prepare_reference.py",
+      "arguments": [
+        "hic"
+      ]
+    },
+    "feature_tables": {
+      "script": "pipeline/prepare_reference.py",
+      "arguments": [
+        "features"
+      ]
+    },
+    "las": {
+      "script": "pipeline/las.py"
+    },
+    "aggregate_las": {
+      "script": "pipeline/aggregate_las.py"
+    },
+    "verify_processed": {
+      "script": "pipeline/verify_inputs.py"
+    },
+    "verify_ell": {
+      "script": "pipeline/verify_inputs.py",
+      "arguments": [
+        "--geometry",
+        "ell"
+      ]
+    },
+    "verify_sph": {
+      "script": "pipeline/verify_inputs.py",
+      "arguments": [
+        "--geometry",
+        "sph"
+      ]
+    },
+    "chrom_props": {
+      "script": "genChromProps/make_chrom_props.py"
+    },
+    "ipd_hic_basic": {
+      "script": "genConstraintsInteractions/make_ipd.py"
+    },
+    "iad_rnaseq_hicmask": {
+      "script": "genConstraintsInteractions/make_iad.py"
+    },
+    "expected_mat": {
+      "script": "pipeline/make_constraints_vector.py"
+    },
+    "init_positions_ell": {
+      "script": "genInitPositions/run_genStart_ell.py"
+    },
+    "init_positions_sph": {
+      "script": "genInitPositions/run_genStart_sph.py"
+    },
+    "prep_surf_meshes": {
+      "script": "genSurfMeshes/run_prepSurf_ell.py"
+    },
+    "prep_surf_meshes_ell": {
+      "script": "genSurfMeshes/run_prepSurf_ell.py"
+    },
+    "prep_surf_meshes_sph": {
+      "script": "genSurfMeshes/run_prepSurf_sph.py"
+    },
+    "dediff_simulation_test": {
+      "script": "run_test.py"
+    }
+  }
+}

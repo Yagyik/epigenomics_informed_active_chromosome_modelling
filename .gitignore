@@ -1,0 +1,98 @@
+# Private campaign workspace (never publish)
+/private_work/
+/studies/
+/results/
+/hpc/
+/artifacts/
+/docs/repository_publication.md
+/docs/validation_plan.md
+/docs/simulation_protocol.md
+
+# Local repository administration
+/.github/
+/mirror_workflow.sh
+/update_fork.sh
+/epigenomics_informed_active_chromosome_modelling.git/
+
+# Machine-specific configuration and credentials
+*.local.json
+*.local.toml
+*.local.yaml
+*.local.yml
+.env
+.env.*
+!.env.example
+
+# Python/editor caches and environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.cache/
+.matplotlib-cache/
+
+# Compiled native outputs
+*.exe
+*.o
+*.so
+
+# External scientific inputs and generated preprocessing data
+/sequence_data/*
+!/sequence_data/features_matrix_all_loci_norm.csv.gz
+/processed_HiC_epigenomic_data/*
+!/processed_HiC_epigenomic_data/ChromPartitionProps.dat
+!/processed_HiC_epigenomic_data/ConstraintsVector.dat
+!/processed_HiC_epigenomic_data/HiC_expt_mat.dat
+!/processed_HiC_epigenomic_data/IAD.dat
+!/processed_HiC_epigenomic_data/IPD.dat
+/HiC_LAS_data/*
+!/HiC_LAS_data/filtered/
+!/HiC_LAS_data/baseline_regions.tar.gz
+!/HiC_LAS_data/LICENSE
+
+# Initial-condition products
+/genInitPositions/*.dat
+/genInitPositions/ParaFiles/
+/genInitPositions/SourceFiles/
+/genInitPositions/genStart_runs/
+/genInitPositions/c46_*/
+
+# Interaction/preprocessing inputs and outputs
+/genConstraintsInteractions/*.dat
+/genConstraintsInteractions/*.sizes
+/genConstraintsInteractions/features_matrix_all_loci_norm.csv
+
+# Surface-preparation products
+/genSurfMeshes/*.dat
+/genSurfMeshes/ParaFiles/
+/genSurfMeshes/Set_*/
+
+# Dedifferentiation products
+/dediffSimulation/*.dat
+/dediffSimulation/ParaFiles/
+/dediffSimulation/Set_*/
+/dediffSimulation/*_starts/
+
+# Annealing/reprogramming products
+/annealSimulation/*.dat
+/annealSimulation/ParaFiles/
+/annealSimulation/Set_*/
+/annealSimulation/*_starts/
+
+# Pipeline and analysis outputs
+/pipeline/stage_cache/
+/chromosome_analysis_modules/analysis/outputs/
+/chromosome_analysis_modules/analysis/generated/
+
+# Local example runs
+/smoke-output/
+/benchmark-output/
+/benchmarks/reference/trajectories/
+
+# Development tests kept in the local checkout
+/tests/
+/chromosome_analysis_modules/tests/

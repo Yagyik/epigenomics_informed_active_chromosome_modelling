@@ -1,0 +1,122 @@
+schema_version: 1
+workflows:
+  - workflow: energy_endpoints
+    group_by: [v_a, delta_sigma_a, epsilon_s]
+    window: {start: 600, stop: 800, stride: 50}
+    inputs:
+      - &low_1
+        id: set_1
+        root: trajectories
+        relative_path: Set_1_in3_ell_Tp0.0001/46ch_T0.0001_sga0.001_sgd0.001_epb8_epa6_epm4_lmn0.1_sfdf0.001_sgat2_as0.04/Conf-thermo.dat
+        parameters: &low_parameters {v_a: 0.04, delta_sigma_a: 0.001, epsilon_s: 0.75}
+      - &low_2
+        id: set_2
+        root: trajectories
+        relative_path: Set_2_in3_ell_Tp0.0001/46ch_T0.0001_sga0.001_sgd0.001_epb8_epa6_epm4_lmn0.1_sfdf0.001_sgat2_as0.04/Conf-thermo.dat
+        parameters: *low_parameters
+      - &high_1
+        id: set_1
+        root: trajectories
+        relative_path: Set_1_in3_ell_Tp0.0001/46ch_T0.0001_sga0.001_sgd0.001_epb8_epa6_epm4_lmn0.1_sfdf0.001_sgat2_as1/Conf-thermo.dat
+        parameters: &high_parameters {v_a: 1.0, delta_sigma_a: 0.001, epsilon_s: 0.75}
+      - &high_2
+        id: set_2
+        root: trajectories
+        relative_path: Set_2_in3_ell_Tp0.0001/46ch_T0.0001_sga0.001_sgd0.001_epb8_epa6_epm4_lmn0.1_sfdf0.001_sgat2_as1/Conf-thermo.dat
+        parameters: *high_parameters
+    outputs:
+      replicates: {root: derived, relative_path: energy/endpoints_by_run.csv}
+      summary: &endpoints {root: derived, relative_path: energy/endpoints.csv}
+  - workflow: plot
+    kind: line
+    inputs: {data: *endpoints}
+    options: {x: v_a, y: mean, error: sd, xlabel: "Active speed", ylabel: "Intermingling energy", format: o}
+    output: {root: derived, relative_path: energy/endpoints.png}
+  - workflow: energy_timeseries
+    replicates: [*low_1, *low_2]
+    log_binning: {n_bins: 12, sampling_step: 50}
+    outputs:
+      raw: {root: derived, relative_path: energy/low_raw.csv}
+      average: {root: derived, relative_path: energy/low_average.csv}
+      log_binned: {root: derived, relative_path: energy/low_log_binned.csv}
+  - workflow: energy_timeseries
+    replicates: [*high_1, *high_2]
+    log_binning: {n_bins: 12, sampling_step: 50}
+    outputs:
+      raw: {root: derived, relative_path: energy/high_raw.csv}
+      average: {root: derived, relative_path: energy/high_average.csv}
+      log_binned: {root: derived, relative_path: energy/high_log_binned.csv}
+  - workflow: ipd
+    n_constraints: 299
+    display_reference: 0.4304
+    selection: {drop_final_data_row: false, time_offset: 0}
+    reference: {root: trajectories, relative_path: ConstraintsVector.dat}
+    replicates:
+      - {id: set_1, root: trajectories, relative_path: Set_1_in3_ell_Tp0.0001/46ch_T0.0001_sga0.001_sgd0.001_epb8_epa6_epm4_lmn0.1_sfdf0.001_sgat2_as0.04/Conf-Constraints.dat}
+      - {id: set_2, root: trajectories, relative_path: Set_2_in3_ell_Tp0.0001/46ch_T0.0001_sga0.001_sgd0.001_epb8_epa6_epm4_lmn0.1_sfdf0.001_sgat2_as0.04/Conf-Constraints.dat}
+    outputs:
+      raw: {root: derived, relative_path: ipd/low_raw.csv}
+      average: {root: derived, relative_path: ipd/low_average.csv}
+  - workflow: intermingling
+    simulation: &system {nsurf: 3500, nchrom: 46, npatch: 23}
+    input: &low_snapshot_1
+      root: trajectories
+      relative_path: Set_1_in3_ell_Tp0.0001/46ch_T0.0001_sga0.001_sgd0.001_epb8_epa6_epm4_lmn0.1_sfdf0.001_sgat2_as0.04
+      timesteps: [700]
+    interaction_matrix: &intmat_1
+      root: starts
+      relative_path: Set_1_in3_ell_Tp0.0001/testWhole_46c-IntMat_3_1.dat
+    output: &low_pairs_1 {root: derived, relative_path: pairs/low_set_1.csv}
+  - workflow: intermingling
+    simulation: *system
+    input:
+      root: trajectories
+      relative_path: Set_2_in3_ell_Tp0.0001/46ch_T0.0001_sga0.001_sgd0.001_epb8_epa6_epm4_lmn0.1_sfdf0.001_sgat2_as0.04
+      timesteps: [700]
+    interaction_matrix: &intmat_2
+      root: starts
+      relative_path: Set_2_in3_ell_Tp0.0001/testWhole_46c-IntMat_3_2.dat
+    output: &low_pairs_2 {root: derived, relative_path: pairs/low_set_2.csv}
+  - workflow: intermingling
+    simulation: *system
+    input:
+      root: trajectories
+      relative_path: Set_1_in3_ell_Tp0.0001/46ch_T0.0001_sga0.001_sgd0.001_epb8_epa6_epm4_lmn0.1_sfdf0.001_sgat2_as1
+      timesteps: [700]
+    interaction_matrix: *intmat_1
+    output: &high_pairs_1 {root: derived, relative_path: pairs/high_set_1.csv}
+  - workflow: intermingling
+    simulation: *system
+    input:
+      root: trajectories
+      relative_path: Set_2_in3_ell_Tp0.0001/46ch_T0.0001_sga0.001_sgd0.001_epb8_epa6_epm4_lmn0.1_sfdf0.001_sgat2_as1
+      timesteps: [700]
+    interaction_matrix: *intmat_2
+    output: &high_pairs_2 {root: derived, relative_path: pairs/high_set_2.csv}
+  - workflow: geometry
+    simulation: *system
+    input: *low_snapshot_1
+    output: {root: derived, relative_path: geometry/low_set_1.csv}
+  - workflow: upset
+    groups:
+      - id: low
+        inputs: &low_pair_tables [*low_pairs_1, *low_pairs_2]
+        target: &target condition_targetIntermingling
+        membership: {root: derived, relative_path: upset/low_membership.csv}
+      - id: high
+        inputs: &high_pair_tables [*high_pairs_1, *high_pairs_2]
+        target: *target
+        membership: {root: derived, relative_path: upset/high_membership.csv}
+    counts: &counts {root: derived, relative_path: upset/counts.csv}
+    comparisons: [{reference: low, candidate: high}]
+    comparison_output: {root: derived, relative_path: upset/comparison.csv}
+  - workflow: plot
+    kind: upset
+    inputs: {data: *counts}
+    options: {group: low}
+    output: {root: derived, relative_path: upset/low.png}
+  - workflow: similarity
+    groups:
+      - {id: low, metric: weighted_intermingling_index, inputs: *low_pair_tables, target: *target, snapshots: 1}
+      - {id: high, metric: weighted_intermingling_index, inputs: *high_pair_tables, target: *target, snapshots: 1}
+    output: {root: derived, relative_path: pairs/weighted_intermingling.csv}

@@ -1,0 +1,93 @@
+schema_version: 1
+workflows:
+  - workflow: intermingling
+    simulation: &system {nsurf: 3500, nchrom: 46, npatch: 23}
+    input: {root: trajectories, relative_path: va_0.04, timesteps: [0, 1000, 2000]}
+    interaction_matrix: &intmat
+      root: reference
+      relative_path: inputs/ell/Set_1_in3_ell_Tp0.0001/testWhole_46c-IntMat_3_1.dat
+    output: &low {root: derived, relative_path: low_pairs.csv}
+  - workflow: intermingling
+    simulation: *system
+    input: {root: trajectories, relative_path: va_1, timesteps: [0, 1000, 2000]}
+    interaction_matrix: *intmat
+    output: &high {root: derived, relative_path: high_pairs.csv}
+  - workflow: upset
+    groups:
+      - id: low
+        inputs: [*low]
+        target: &target condition_targetIntermingling
+        membership: {root: derived, relative_path: low_membership.csv}
+      - id: high
+        inputs: [*high]
+        target: *target
+        membership: {root: derived, relative_path: high_membership.csv}
+    counts: &counts {root: derived, relative_path: upset_counts.csv}
+    comparisons: [{reference: low, candidate: high}]
+    comparison_output: {root: derived, relative_path: upset_comparison.csv}
+  - workflow: plot
+    kind: upset
+    inputs: {data: *counts}
+    options: {group: low}
+    output: {root: derived, relative_path: upset.png}
+  - workflow: similarity
+    groups:
+      - {id: low, metric: weighted_intermingling_index, inputs: [*low], target: *target, snapshots: 3}
+      - {id: high, metric: weighted_intermingling_index, inputs: [*high], target: *target, snapshots: 3}
+      - {id: low, metric: ternary_cosine, inputs: [*low], target: *target}
+      - {id: high, metric: ternary_cosine, inputs: [*high], target: *target}
+    output: {root: derived, relative_path: intermingling_scores.csv}
+  - workflow: geometry
+    simulation: *system
+    input: {root: trajectories, relative_path: va_0.04, timesteps: [2000]}
+    output: {root: derived, relative_path: geometry.csv}
+  - workflow: spatial
+    simulation: *system
+    input: {root: trajectories, relative_path: va_0.04, timesteps: [2000]}
+    options: {separation_cutoff: 2.0, decay: 10.0}
+    outputs:
+      decompaction: {root: derived, relative_path: decompaction.csv}
+      contacts: {root: derived, relative_path: contacts.csv}
+  - workflow: pair_hulls
+    simulation: *system
+    input: {root: trajectories, relative_path: va_0.04}
+    timestep: 2000
+    concrete_chromosome_ids: [1, 20, 24, 43]
+    outputs:
+      points: &points {root: derived, relative_path: hull_points.csv}
+      faces: &faces {root: derived, relative_path: hull_faces.csv}
+      surface: &surface {root: derived, relative_path: hull_surface.csv}
+  - workflow: plot
+    kind: hulls
+    inputs: {points: *points, faces: *faces, surface: *surface}
+    options: {elevation: 90, azimuth: -90}
+    output: {root: derived, relative_path: hulls.png}
+  - workflow: ipd
+    n_constraints: 299
+    display_reference: 0.4304
+    reference: {root: processed, relative_path: ConstraintsVector.dat}
+    selection: {drop_final_data_row: false}
+    replicates:
+      - {id: low, root: trajectories, relative_path: va_0.04/Conf-Constraints.dat}
+    outputs:
+      raw: {root: derived, relative_path: ipd_raw.csv}
+      average: {root: derived, relative_path: ipd_average.csv}
+  - workflow: energy_timeseries
+    replicates:
+      - {id: set_1, root: trajectories, relative_path: va_0.04/Conf-thermo.dat}
+    log_binning: {n_bins: 12, sampling_step: 50}
+    outputs:
+      raw: {root: derived, relative_path: energy_raw.csv}
+      average: {root: derived, relative_path: energy_average.csv}
+      log_binned: {root: derived, relative_path: energy_binned.csv}
+  - workflow: energy_endpoints
+    group_by: [condition]
+    window: {start: 2500, stop: 3000, stride: 50}
+    inputs:
+      - id: set_1
+        root: trajectories
+        relative_path: va_0.04/Conf-thermo.dat
+        parameters: {condition: fixed_activity}
+    outputs:
+      replicates: {root: derived, relative_path: endpoint_by_run.csv}
+      summary: {root: derived, relative_path: endpoint_summary.csv}
