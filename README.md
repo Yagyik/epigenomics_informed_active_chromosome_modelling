@@ -9,6 +9,10 @@ Use Python 3.10 or later. Native simulations require a C compiler, GSL and `bc`.
 source .venv/bin/activate
 ```
 
+Python setup takes about 40 seconds on an Intel Core i7-1260P with 32 GB RAM once `venv` and the native dependencies are installed.
+
+The setup and benchmark were tested only on Ubuntu 24.04 LTS.
+
 The [workflow examples](pipeline/examples/README.md) cover input preparation, trajectory sweeps and analysis of the resulting trajectories.
 
 ## Smoke test
@@ -22,6 +26,8 @@ python benchmarks/run.py --smoke --out ./smoke-output
 ```bash
 python benchmarks/run.py --out ./benchmark-output
 ```
+
+The default benchmark takes about 20 minutes on that machine, including comparison with the bundled reference traces.
 
 Use `--rebuild-inputs` to regenerate the MD inputs from the packaged gross Hi-C and LAS regions, or `--fresh-las` to repeat the LAS search from the contact matrices first. Both write a trace comparison in `comparison.csv`.
 
